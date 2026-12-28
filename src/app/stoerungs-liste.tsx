@@ -6,15 +6,36 @@ export async function StoerungsListe() {
   const liste = await db.select().from(stoerungen).orderBy(stoerungen.id);
  
   return (
-    <ul className="mt-6 space-y-3">
-      {liste.map((stoerung) => (
-        <li key={stoerung.id} className="rounded border p-4">
-          {stoerung.anlage}: {stoerung.beschreibung}
-          {stoerung.behoben ? " (behoben)" : <BehobenButton id={stoerung.id} />}
-          <p className="text-sm text-gray-400">{stoerung.gemeldetAm.toLocaleString("de-DE")}</p>
-        </li>
-      ))}
-    </ul>
+    <section className="mt-10">
+      <h2 className="text-2xl font-bold">Störungsmeldungen</h2>
+            <table className="mt-4 w-full border border-gray-300 bg-white text-left">
+        <thead className="bg-gray-200">
+          <tr>
+            <th className="p-3">Anlage</th>
+            <th className="p-3">Störung</th>
+            <th className="p-3">Gemeldet am</th>
+            <th className="p-3">Status</th>
+            <th className="p-3">Aktion</th>
+          </tr>
+        </thead>
+        <tbody>
+          {liste.map((stoerung) => (
+            <tr key={stoerung.id} className="border-t border-gray-300">
+              <td className="p-3">{stoerung.anlage}</td>
+              <td className="p-3">{stoerung.beschreibung}</td>
+              <td className="p-3">{stoerung.gemeldetAm.toLocaleString("de-DE", { timeZone: "Europe/Berlin" })}</td>
+              <td className="p-3 font-semibold">
+                <span className={stoerung.behoben ? "mr-2 inline-block size-3 bg-green-500" : "mr-2 inline-block size-3 bg-amber-500"} />
+                {stoerung.behoben ? "Behoben" : "Offen"}
+              </td>
+              <td className="p-3">
+                {stoerung.behoben ? "-" : <BehobenButton id={stoerung.id} />}
+              </td>                            
+            </tr>
+          ))}
+        </tbody>        
+      </table>    
+    </section>
   );
 }
  
