@@ -1,13 +1,27 @@
 import { db } from "@/db";
 import { stoerungen } from "@/db/schema";
 import { BehobenButton } from "./behoben-button";
+import { Filter } from "./filter";
  
-export async function StoerungsListe() {
+export async function StoerungsListe(props: { searchParams: Promise<{ status?: string }> }) {
+  const { status } = await props.searchParams;
   const liste = await db.select().from(stoerungen).orderBy(stoerungen.id);
+  const offen = liste.filter((stoerung) => !stoerung.behoben).length;
+  const sichtbar = liste.filter((stoerung) => {
+    if (status === "offen") return !stoerung.behoben;
+    if (status === "behoben") return stoerung.behoben;
+    return true;
+  });  
  
   return (
     <section className="mt-10">
-      <h2 className="text-2xl font-bold">Störungsmeldungen</h2>
+      <div className="flex items-end justify-between">
+        <div>
+          <h2 className="text-2xl font-bold">Störungsmeldungen</h2>
+          <p className="text-gray-600">{offen} offen · {liste.length - offen} behoben</p>
+        </div>
+        <Filter status={status} />
+      </div>     
             <table className="mt-4 w-full border border-gray-300 bg-white text-left">
         <thead className="bg-gray-200">
           <tr>
@@ -19,7 +33,7 @@ export async function StoerungsListe() {
           </tr>
         </thead>
         <tbody>
-          {liste.map((stoerung) => (
+          {sichtbar.map((stoerung) => (
             <tr key={stoerung.id} className="border-t border-gray-300">
               <td className="p-3">{stoerung.anlage}</td>
               <td className="p-3">{stoerung.beschreibung}</td>
