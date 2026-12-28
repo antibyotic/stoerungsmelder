@@ -1,0 +1,22 @@
+"use server";
+
+import { db } from "@/db";
+import { stoerungen } from "@/db/schema";
+import { revalidatePath } from "next/cache";
+import { eq } from "drizzle-orm";
+
+export async function stoerungMelden(daten: FormData) {
+  const anlage = String(daten.get("anlage"));
+  const beschreibung = String(daten.get("beschreibung"));
+  if (anlage.trim() === "" || beschreibung.trim() === "") {
+  return;
+  }
+  await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung });
+}
+
+export async function alsBehobenMarkieren(daten: FormData) {
+  const id = Number(daten.get("id"));
+
+  await db.update(stoerungen).set({ behoben: true }).where(eq(stoerungen.id, id));
+  revalidatePath("/");
+}

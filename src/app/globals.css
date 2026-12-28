@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b1622;
+  --foreground: #e6f0f7;
+  --gitter: #14283a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(var(--gitter) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gitter) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
