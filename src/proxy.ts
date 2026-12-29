@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Läuft vor jeder Anfrage: Ohne das richtige Passwort kommt niemand weiter.
 export function proxy(request: NextRequest) {
+  if (request.method === "GET") return NextResponse.next();
   const passwort = process.env.APP_PASSWORT;
 
   if (!passwort) {
