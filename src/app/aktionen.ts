@@ -12,6 +12,7 @@ export async function stoerungMelden(daten: FormData) {
   return;
   }
   await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung });
+  revalidatePath("/");
 }
 
 export async function alsBehobenMarkieren(daten: FormData) {
