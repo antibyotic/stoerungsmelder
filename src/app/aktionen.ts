@@ -11,6 +11,8 @@ export async function stoerungMelden(daten: FormData) {
   if (anlage.trim() === "" || beschreibung.trim() === "") {
   return;
   }
+  const anzahl = await db.$count(stoerungen);
+  if (anlage.length > 10 || beschreibung.length > 200 || anzahl >= 100) return;
   await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung });
   revalidatePath("/");
 }
