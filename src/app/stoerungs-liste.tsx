@@ -2,6 +2,14 @@ import { db } from "@/db";
 import { stoerungen } from "@/db/schema";
 import { BehobenButton } from "./behoben-button";
 import { Filter } from "./filter";
+
+const farben = {
+  hoch: "text-red-700",
+  mittel: "text-amber-700",
+  niedrig: "text-gray-600",
+};
+
+const rang = { hoch: 1, mittel: 2, niedrig: 3 };
  
 export async function StoerungsListe(props: { searchParams: Promise<{ status?: string }> }) {
   const { status } = await props.searchParams;
@@ -12,6 +20,8 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
     if (status === "behoben") return stoerung.behoben;
     return true;
   });  
+  sichtbar.sort((a, b) => rang[a.prioritaet] - rang[b.prioritaet]);
+  sichtbar.sort((a, b) => Number(a.behoben) - Number(b.behoben));
  
   return (
     <section className="mt-10">
@@ -27,6 +37,7 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
           <tr>
             <th className="p-3">Anlage</th>
             <th className="p-3">Störung</th>
+            <th className="p-3">Dringlichkeit</th>            
             <th className="p-3">Gemeldet am</th>
             <th className="p-3">Status</th>
             <th className="p-3">Aktion</th>
@@ -37,6 +48,7 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
             <tr key={stoerung.id} className="border-t border-gray-300">
               <td className="p-3">{stoerung.anlage}</td>
               <td className="p-3">{stoerung.beschreibung}</td>
+              <td className={"p-3 font-semibold " + farben[stoerung.prioritaet]}>{stoerung.prioritaet}</td>
               <td className="p-3">{stoerung.gemeldetAm.toLocaleString("de-DE", { timeZone: "Europe/Berlin" })}</td>
               <td className="p-3 font-semibold">
                 <span className={stoerung.behoben ? "mr-2 inline-block size-3 bg-green-500" : "mr-2 inline-block size-3 bg-amber-500"} />

@@ -1,0 +1,1 @@
+ALTER TABLE "stoerungen" ADD COLUMN "prioritaet" text DEFAULT 'mittel' NOT NULL;

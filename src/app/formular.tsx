@@ -16,8 +16,15 @@ export function Formular() {
         Störungsbeschreibung     
        <input name="beschreibung" required className="bg-white rounded border px-3 h-11" placeholder="Sensor defekt" />
       </label>
+      <label className="flex w-40 flex-col gap-1">
+        Dringlichkeit
+        <select name="prioritaet" defaultValue="mittel" className="h-11 rounded border bg-white px-3">
+          <option value="hoch">Hoch</option>
+          <option value="mittel">Mittel</option>
+          <option value="niedrig">Niedrig</option>
+        </select>
+      </label>
       <button className="rounded bg-sky-800 px-6 h-11 font-semibold text-white hover:bg-sky-700">Störung melden</button>
     </form>
   );
 }
- 

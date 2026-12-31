@@ -13,7 +13,9 @@ export async function stoerungMelden(daten: FormData) {
   }
   const anzahl = await db.$count(stoerungen);
   if (anlage.length > 10 || beschreibung.length > 200 || anzahl >= 100) return;
-  await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung });
+  const prioritaet = String(daten.get("prioritaet"));
+  if (prioritaet !== "hoch" && prioritaet !=="mittel" && prioritaet !=="niedrig") return;
+  await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung, prioritaet: prioritaet });
   revalidatePath("/");
 }
 
