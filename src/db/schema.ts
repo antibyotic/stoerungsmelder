@@ -6,7 +6,7 @@ export const stoerungen = pgTable("stoerungen", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   anlage: text().notNull(),
   beschreibung: text().notNull(),
-  bauteil: text({ enum: bauteile }),  
+  bauteil: text({ enum: bauteile }).notNull(),
   prioritaet: text({ enum: ["hoch", "mittel", "niedrig"] }).notNull().default("mittel"),
   behoben: boolean().notNull().default(false),
   massnahme: text(),

@@ -1,0 +1,1 @@
+ALTER TABLE "stoerungen" ALTER COLUMN "bauteil" SET NOT NULL;
