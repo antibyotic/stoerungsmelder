@@ -40,13 +40,13 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
             <th className="p-3">Dringlichkeit</th>            
             <th className="p-3">Gemeldet am</th>
             <th className="p-3">Status</th>
-            <th className="p-3">Aktion</th>
+            <th className="p-3">Maßnahme</th>
           </tr>
         </thead>
         <tbody>
           {sichtbar.map((stoerung) => (
             <tr key={stoerung.id} className="border-t border-gray-300">
-              <td className="p-3">{stoerung.anlage}</td>
+              <td className="whitespace-nowrap p-3">{stoerung.anlage}</td>
               <td className="p-3">{stoerung.beschreibung}</td>
               <td className={"p-3 font-semibold " + farben[stoerung.prioritaet]}>{stoerung.prioritaet}</td>
               <td className="p-3">{stoerung.gemeldetAm.toLocaleString("de-DE", { timeZone: "Europe/Berlin" })}</td>
@@ -55,7 +55,7 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
                 {stoerung.behoben ? "Behoben" : "Offen"}
               </td>
               <td className="p-3">
-                {stoerung.behoben ? "-" : <BehobenButton id={stoerung.id} />}
+                {stoerung.behoben ? stoerung.massnahme ?? "-" : <BehobenButton id={stoerung.id} />}
               </td>                            
             </tr>
           ))}

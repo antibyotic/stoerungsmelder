@@ -21,7 +21,9 @@ export async function stoerungMelden(daten: FormData) {
 
 export async function alsBehobenMarkieren(daten: FormData) {
   const id = Number(daten.get("id"));
+  const massnahme = String(daten.get("massnahme"));
+  if (massnahme.trim() === "" || massnahme.length > 200) return;
 
-  await db.update(stoerungen).set({ behoben: true }).where(eq(stoerungen.id, id));
+  await db.update(stoerungen).set({ behoben: true, massnahme: massnahme }).where(eq(stoerungen.id, id));
   revalidatePath("/");
 }
