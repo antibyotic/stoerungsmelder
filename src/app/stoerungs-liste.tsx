@@ -37,8 +37,9 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
           <tr>
             <th className="p-3">Anlage</th>
             <th className="p-3">Störung</th>
+            <th className="p-3">Bauteil</th>
             <th className="p-3">Dringlichkeit</th>            
-            <th className="p-3">Gemeldet am</th>
+            <th className="whitespace-nowrap p-3">Gemeldet am</th>
             <th className="p-3">Status</th>
             <th className="p-3">Maßnahme</th>
           </tr>
@@ -48,9 +49,10 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
             <tr key={stoerung.id} className="border-t border-gray-300">
               <td className="whitespace-nowrap p-3">{stoerung.anlage}</td>
               <td className="p-3">{stoerung.beschreibung}</td>
+              <td className="p-3">{stoerung.bauteil ?? "-"}</td>
               <td className={"p-3 font-semibold " + farben[stoerung.prioritaet]}>{stoerung.prioritaet}</td>
-              <td className="p-3">{stoerung.gemeldetAm.toLocaleString("de-DE", { timeZone: "Europe/Berlin" })}</td>
-              <td className="p-3 font-semibold">
+              <td className="whitespace-nowrap p-3">{stoerung.gemeldetAm.toLocaleString("de-DE", { timeZone: "Europe/Berlin" })}</td>
+              <td className="whitespace-nowrap p-3 font-semibold">
                 <span className={stoerung.behoben ? "mr-2 inline-block size-3 bg-green-500" : "mr-2 inline-block size-3 bg-amber-500"} />
                 {stoerung.behoben ? "Behoben" : "Offen"}
               </td>

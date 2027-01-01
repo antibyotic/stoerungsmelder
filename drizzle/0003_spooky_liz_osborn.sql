@@ -1,0 +1,1 @@
+ALTER TABLE "stoerungen" ADD COLUMN "bauteil" text;

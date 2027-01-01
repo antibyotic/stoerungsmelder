@@ -1,10 +1,12 @@
 import { stoerungMelden } from "./aktionen";
+import { bauteile } from "@/db/schema";
+
 const anlagen = ["WEA-01", "WEA-02", "WEA-03", "WEA-07", "WEA-09"];
  
 export function Formular() {
   return (
     <form action={stoerungMelden} className="flex items-end gap-4 rounded border border-gray-300 p-5">
-      <label className="flex w-64 flex-col gap-1">
+      <label className="flex w-40 flex-col gap-1">
         Anlage      
         <select name="anlage" required className="rounded border bg-white px-3 h-11">
           {anlagen.map((anlage) => (
@@ -15,6 +17,15 @@ export function Formular() {
       <label className="flex flex-1 flex-col gap-1">
         Störungsbeschreibung     
        <input name="beschreibung" required className="bg-white rounded border px-3 h-11" placeholder="Sensor defekt" />
+      </label>
+      <label className="flex w-40 flex-col gap-1">
+        Bauteil
+        <select name="bauteil" required className="h-11 rounded border bg-white px-3">
+          <option value="">Bitte wählen</option>
+          {bauteile.map((bauteil) => (
+            <option key={bauteil}>{bauteil}</option>
+          ))}
+        </select>
       </label>
       <label className="flex w-40 flex-col gap-1">
         Dringlichkeit

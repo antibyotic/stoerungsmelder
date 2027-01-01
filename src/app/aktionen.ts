@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { stoerungen } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
+import { bauteile} from "@/db/schema";
 
 export async function stoerungMelden(daten: FormData) {
   const anlage = String(daten.get("anlage"));
@@ -15,8 +16,9 @@ export async function stoerungMelden(daten: FormData) {
   if (anlage.length > 10 || beschreibung.length > 200 || anzahl >= 100) return;
   const prioritaet = String(daten.get("prioritaet"));
   if (prioritaet !== "hoch" && prioritaet !=="mittel" && prioritaet !=="niedrig") return;
-  await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung, prioritaet: prioritaet });
-  revalidatePath("/");
+  const bauteil = bauteile.find((b) => b === daten.get("bauteil"));
+  if (!bauteil) return;
+  await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung, prioritaet: prioritaet, bauteil: bauteil });
 }
 
 export async function alsBehobenMarkieren(daten: FormData) {

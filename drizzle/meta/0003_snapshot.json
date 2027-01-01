@@ -1,0 +1,94 @@
+{
+  "id": "3749a122-6ce7-4330-bf4b-e45c82b50494",
+  "prevId": "d86a761d-6b62-4187-83f2-01ae3ceb5d63",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.stoerungen": {
+      "name": "stoerungen",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "stoerungen_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "anlage": {
+          "name": "anlage",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "beschreibung": {
+          "name": "beschreibung",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bauteil": {
+          "name": "bauteil",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prioritaet": {
+          "name": "prioritaet",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'mittel'"
+        },
+        "behoben": {
+          "name": "behoben",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "massnahme": {
+          "name": "massnahme",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gemeldet_am": {
+          "name": "gemeldet_am",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
