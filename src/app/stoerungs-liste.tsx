@@ -2,6 +2,8 @@ import { db } from "@/db";
 import { stoerungen } from "@/db/schema";
 import { BehobenButton } from "./behoben-button";
 import { Filter } from "./filter";
+import Link from "next/link";
+
 
 const farben = {
   hoch: "text-red-700",
@@ -12,7 +14,7 @@ const farben = {
 const rang = { hoch: 1, mittel: 2, niedrig: 3 };
  
 export async function StoerungsListe(props: { searchParams: Promise<{ status?: string }> }) {
-  const { status } = await props.searchParams;
+  const { status = "offen" } = await props.searchParams;
   const liste = await db.select().from(stoerungen).orderBy(stoerungen.id);
   const offen = liste.filter((stoerung) => !stoerung.behoben).length;
   const sichtbar = liste.filter((stoerung) => {
@@ -47,7 +49,7 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
         <tbody>
           {sichtbar.map((stoerung) => (
             <tr key={stoerung.id} className="border-t border-gray-300">
-              <td className="whitespace-nowrap p-3">{stoerung.anlage}</td>
+              <td className="whitespace-nowrap p-3"><Link href={"/anlage/" + stoerung.anlage} className="text-sky-800 underline">{stoerung.anlage}</Link></td>
               <td className="p-3">{stoerung.beschreibung}</td>
               <td className="p-3">{stoerung.bauteil ?? "-"}</td>
               <td className={"p-3 font-semibold " + farben[stoerung.prioritaet]}>{stoerung.prioritaet}</td>

@@ -19,6 +19,7 @@ export async function stoerungMelden(daten: FormData) {
   const bauteil = bauteile.find((b) => b === daten.get("bauteil"));
   if (!bauteil) return;
   await db.insert(stoerungen).values({ anlage: anlage, beschreibung: beschreibung, prioritaet: prioritaet, bauteil: bauteil });
+  revalidatePath("/");
 }
 
 export async function alsBehobenMarkieren(daten: FormData) {
