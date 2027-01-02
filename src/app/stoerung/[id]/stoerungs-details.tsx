@@ -19,6 +19,7 @@ export async function StoerungsDetails(props: { params: Promise<{ id: string }> 
       {!stoerung.behoben && (
         <div>
           <h2 className="mt-6 text-xl font-bold">Was hat früher geholfen?</h2>
+          {fruehere.length === 0 && <p className="mt-2 text-gray-600">Zu diesem Bauteil gibt es noch keine behobene Störung.</p>}          
           <ul className="mb-6 mt-2">
             {fruehere.map((alt) => (
               <li key={alt.id}>{alt.anlage}: {alt.beschreibung} → {alt.massnahme}</li>

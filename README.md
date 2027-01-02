@@ -1,10 +1,24 @@
 # Störungsmelder
 
-Web-App, mit der Techniker Störungen an Windkraftanlagen melden und als behoben markieren. Gebaut mit Next.js (App Router), TypeScript, Drizzle und PostgreSQL.
+Web-App, mit der Techniker Störungen an Windkraftanlagen melden und dokumentieren, wie sie behoben wurden. Bei jeder offenen Störung zeigt sie, was beim gleichen Bauteil früher geholfen hat.
+
+Gebaut mit Next.js (App Router), TypeScript, Drizzle, PostgreSQL und Tailwind CSS. Online läuft sie auf Vercel mit einer Neon-Datenbank.
 
 **[Live-Demo öffnen](https://stoerungsmelder.vercel.app)**
 
-![Tabelle mit offenen und behobenen Störungen](docs/screenshot.png)
+![Formular und Tabelle mit offenen Störungen](docs/screenshot.png)
+
+## Was die App kann
+
+- **Melden:** Anlage, Bauteil, Dringlichkeit und Beschreibung erfassen
+- **Überblick:** offene Störungen zuerst, nach Dringlichkeit sortiert und filterbar
+- **Aus früheren Fällen lernen:** passende behobene Störungen mit ihrer Maßnahme ansehen
+- **Beheben:** eintragen, was gemacht wurde
+- **Historie:** alle bisherigen Störungen einer Anlage auf einer Seite
+
+![Seite einer Störung mit früheren Fällen](docs/stoerung.png)
+
+Als Nächstes geplant: eine Anmeldung, damit Techniker Störungen übernehmen können.
 
 ## Starten
 
