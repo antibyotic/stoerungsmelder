@@ -1,6 +1,5 @@
 import { db } from "@/db";
 import { stoerungen } from "@/db/schema";
-import { BehobenButton } from "./behoben-button";
 import { Filter } from "./filter";
 import Link from "next/link";
 
@@ -39,28 +38,23 @@ export async function StoerungsListe(props: { searchParams: Promise<{ status?: s
           <tr>
             <th className="p-3">Anlage</th>
             <th className="p-3">Störung</th>
-            <th className="p-3">Bauteil</th>
             <th className="p-3">Dringlichkeit</th>            
-            <th className="whitespace-nowrap p-3">Gemeldet am</th>
             <th className="p-3">Status</th>
-            <th className="p-3">Maßnahme</th>
           </tr>
         </thead>
         <tbody>
           {sichtbar.map((stoerung) => (
             <tr key={stoerung.id} className="border-t border-gray-300">
               <td className="whitespace-nowrap p-3"><Link href={"/anlage/" + stoerung.anlage} className="text-sky-800 underline">{stoerung.anlage}</Link></td>
-              <td className="p-3">{stoerung.beschreibung}</td>
-              <td className="p-3">{stoerung.bauteil ?? "-"}</td>
+              <td className="p-3">
+                <Link href={"/stoerung/" + stoerung.id} className="font-semibold text-sky-800 underline">#{stoerung.id} · {stoerung.bauteil}</Link>
+                <p className="line-clamp-1 text-gray-600">{stoerung.beschreibung}</p>
+              </td>
               <td className={"p-3 font-semibold " + farben[stoerung.prioritaet]}>{stoerung.prioritaet}</td>
-              <td className="whitespace-nowrap p-3">{stoerung.gemeldetAm.toLocaleString("de-DE", { timeZone: "Europe/Berlin" })}</td>
               <td className="whitespace-nowrap p-3 font-semibold">
                 <span className={stoerung.behoben ? "mr-2 inline-block size-3 bg-green-500" : "mr-2 inline-block size-3 bg-amber-500"} />
                 {stoerung.behoben ? "Behoben" : "Offen"}
               </td>
-              <td className="p-3">
-                {stoerung.behoben ? stoerung.massnahme ?? "-" : <BehobenButton id={stoerung.id} />}
-              </td>                            
             </tr>
           ))}
         </tbody>        

@@ -13,7 +13,7 @@ export async function stoerungMelden(daten: FormData) {
   return;
   }
   const anzahl = await db.$count(stoerungen);
-  if (anlage.length > 10 || beschreibung.length > 200 || anzahl >= 100) return;
+  if (anlage.length > 10 || beschreibung.length > 500 || anzahl >= 100) return;
   const prioritaet = String(daten.get("prioritaet"));
   if (prioritaet !== "hoch" && prioritaet !=="mittel" && prioritaet !=="niedrig") return;
   const bauteil = bauteile.find((b) => b === daten.get("bauteil"));
